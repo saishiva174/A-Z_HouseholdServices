@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/customer_register.css">
+  <title>Document</title>
+</head>
+<body>
+   <div class="container main-content">
+        <h1>Customer Login</h1>
+        <p>Log in to manage your services and bookings.</p>
+        
+        <form  action="{{ url_for('login',priority=3) }}" method="post">
+            <div class="form-group">
+                <label for="username">User Name</label>
+                <input type="text" id="username" name="username" placeholder="User Name" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+
+        <a href="{{ url_for('register',priority=3) }}" class="link">Don't have an account? Register here.</a>
+    </div>
+  
+</body>
+</html>

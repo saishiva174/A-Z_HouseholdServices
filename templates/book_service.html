@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/book_service.css">
+    <title>{{ service_name }} Details</title>
+   
+       
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="{{ url_for('customer_dashboard') }}" class="back-link">&larr; Back to Dashboard</a>
+            <h1>Services for "{{ service_name }}"</h1>
+        </header>
+
+        {% if services|length > 0 %}
+            {% for service in services %}
+                <section class="service-details-card">
+                    <h2 class="section-title">Service Details</h2>
+                    <div class="detail-item">
+                        <span class="detail-label">Description:</span>
+                        <p>{{ service.description }}</p>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Base Price:</span>
+                        <p>{{ service.base_price }}</p>
+                    </div>
+
+                    <div class="booking-form-section">
+                        <form method="POST" action="{{ url_for('create_request', service_id=service.id) }}">
+                            <input type="hidden" name="service_id" value="{{ service.id }}">
+                            <div class="form-group">
+                                <label for="date_of_request_{{ service.id }}">Date of Service:</label>
+                                <input type="date" name="date_of_request" id="date_of_request_{{ service.id }}" required>
+                            </div>
+                             <div class="form-group">
+                                <label for="location">location</label>
+                                <input type="location" name="location" id="location" required>
+                            </div>
+                            <button type="submit" class="book-btn">Book Service</button>
+                        </form>
+                    </div>
+                </section>
+            {% endfor %}
+        {% else %}
+            <div class="no-services-found">
+                <p>No services found with this name.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

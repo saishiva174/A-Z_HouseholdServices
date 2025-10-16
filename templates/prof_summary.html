@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/professional_dash.css">
+    <title>Professional Dashboard</title>
+</head>
+<body>
+<style type=""></style>
+    <nav>
+        <a href="{{ url_for('professional_dashboard') }}">Home</a>
+        <a href="#">Search</a>
+        <a href="{{ url_for('prof_summary') }}">Summary</a>
+        <a href="{{url_for('logout')}}">Logout</a>
+    </nav>
+
+     <h1>Service Request Summary</h1>
+    <img src="data:image/png;base64,{{ chart_base64 }}" alt="Service Request Summary Chart">
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/customer_dash.css">
+    <title>Customer Dashboard</title>
+   
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Bar -->
+        <nav>
+            <a href="{{ url_for('customer_dashboard') }}">Home</a>
+            <a href="{{url_for('search_services')}}">Search</a>
+            <a href="{{ url_for('cust_summary') }}">Summary</a>
+            <a href="{{ url_for('logout')}}">Logout</a>
+        </nav>
+
+        <header>
+            <h1 class="welcome-message">Welcome, {{ customer.name }}</h1>
+        </header>
+
+        <!-- Service Search/Browse Section -->
+        <section class="services-section">
+            <h2>Looking For?</h2>
+            <div class="service-buttons-container">
+                {% for service_name in service_names %}
+                <a href="{{ url_for('book_service', service_name=service_name) }}" class="service-btn">
+                    {{ service_name }}
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Service History Table -->
+        <section class="service-history-section">
+            <h2>Service History</h2>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Service Name</th>
+                            <th>Professional Name</th>
+                            <th>Phone No.</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for request in requests %}
+                        <tr>
+                            <td>{{ request.id }}</td>
+                            <td>{{ request.service }}</td>
+                            <td>{{ request.proff if request.proff else 'Unassigned' }}</td>
+                            <td>{{ request.phone if request.phone else 'N/A' }}</td>
+                            <td>
+                                {% if request.status == 'accepted' %}
+                                    <span>Accepted</span>
+                                    <a href="{{ url_for('close_request', request_id=request.id) }}" class="close-btn">Close it?</a>
+                                {% elif request.status == 'requested' %}
+                                    <span>Requested</span>
+                                    <a href="{{ url_for('cancel_request', request_id=request.id) }}" class="close-btn">cancel</a>
+                                {% else %}
+                                    <span>Dt:{{request.date_of_completion}}</span>
+                                    <span class="status-closed">Closed</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

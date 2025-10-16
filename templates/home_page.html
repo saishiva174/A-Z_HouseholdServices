@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/css/home_page.css">
+  <title>A-Z Household Services</title>
+</head>
+<body>
+  <div class="container main-content">
+        <h1>Welcome to A-Z Household Services</h1>
+        <p>Your one-stop platform for connecting with skilled professionals for all your home needs.</p>
+        
+        <p>Please select your role to continue.</p>
+
+        <div class="row">
+            <!-- Customer Role Card -->
+            <div class="card">
+                <h2 class="card-title">Customer</h2>
+                <a href="{{ url_for('login',priority=3) }}" class="btn btn-primary">Login as Customer</a>
+                <a href="{{ url_for('register',priority=3) }}" class="btn btn-outline">Sign Up as Customer</a>
+            </div>
+
+            <!-- Service Professional Role Card -->
+            <div class="card">
+                <h2 class="card-title">Service Professional</h2>
+                <a href="{{ url_for('login',priority=2) }}" class="btn btn-primary">Login as Professional</a>
+                <a href="{{ url_for('register',priority=2) }}" class="btn btn-outline">Sign Up as Professional</a>
+            </div>
+
+            <!-- Admin Role Card -->
+            <div class="card">
+                <h2 class="card-title">Admin</h2>
+                <a href="{{ url_for('login',priority=1) }}" class="btn btn-primary">Admin Login</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

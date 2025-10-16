@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="/css/prof_approvals.css">
+    <title>Admin Dashboard</title>
+    
+</head>
+<body>
+      <!-- Back to Dashboard Link -->
+        <a href="{{url_for('admin_dashboard')}}" class="back-link">&larr; Back to Dashboard</a>
+    <div class="container">
+        
+
+        <h2>Service Requests</h2>
+        {% if requests %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Assigned Professional(if any)</th>
+                    <th>Requested Dt</th>
+                    <th>Status(R/A/C)</th>
+                </tr>
+            </thead>
+            <tbody>
+               {% for req in requests %}
+                <tr>
+                    <td>{{req.id}}</td>
+                    <td>
+                       {% if req.professional_id %}
+                            Professional ID: {{ req.professional_id }} 
+                        {% else %}
+                            <span class="text-red-500 font-semibold">Unassigned</span>
+                        {% endif %}
+
+                    </td>
+                    <td>{{req.date_of_request}}</td>
+                    <td>{{req.service_status}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+         {% else %}
+          <p class="text-gray-500 italic p-4">No service requests are currently available.</p>
+        {% endif %}
+      </div>
+</body>
+</html>

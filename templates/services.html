@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Services</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f4f6;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 960px;
+            margin: 20px;
+        }
+
+        .services-container {
+            margin-top: 2rem;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+        
+        .services-container h2 {
+            margin-top: 0;
+            color: #333;
+            text-align: center;
+        }
+
+        .services-container .create-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #22c55e;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .services-container table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .services-container th, .services-container td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .services-container th {
+            background-color: #e5e7eb;
+            color: #374151;
+        }
+
+        .services-container .action-links a {
+            color: #3b82f6;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: #6b7280;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s ease-in-out;
+        }
+
+        .back-link:hover {
+            color: #374151;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Available Services Section -->
+        <div class="services-container">
+            <a href="{{ url_for('admin_dashboard') }}" class="back-link">&larr; Back to Dashboard</a>
+            <h2>Available Services</h2>
+            <a href="{{url_for('add_service')}}" class="create-btn">Create a New Service</a>
+            
+           
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Service Name</th>
+                        <th>Base Price</th>
+                        <th>Description</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for service in services%}
+                    <tr>
+                        <td>{{service.id}}</td>
+                        <td>{{service.name}}</td>
+                        <td>${{service.base_price}}</td>
+                        <td>{{service.description}}</td>
+                        <td class="action-links">
+                            <a href="{{ url_for('edit_service', service_id=service.id) }}">Edit</a>
+                            <a href="{{ url_for('delete_service', service_id=service.id) }}">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                  
+                </tbody>
+            </table>
+            
+        </div>
+    </div>
+</body>
+</html>

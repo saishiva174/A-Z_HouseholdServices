@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/professional_dash.css">
+    <title>Professional Dashboard</title>
+</head>
+<body>
+<style type=""></style>
+    <nav>
+        <a href="{{ url_for('professional_dashboard') }}">Home</a>
+        <a href="#">Search</a>
+        <a href="{{ url_for('prof_summary') }}">Summary</a>
+        <a href="{{url_for('logout')}}">Logout</a>
+    </nav>
+
+    <div class="dashboard-container">
+        <header>
+            <h1>Professional Dashboard</h1>
+            <div class="welcome-section">
+                <h2>Welcome, {{ professional.name }}</h2>
+                <a href="#" class="profile-link">View/Edit Profile Details</a>
+            </div>
+        </header>
+
+        <section class="dashboard-section">
+            <h2 class="section-title">Today's Services</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer Name</th>
+                            <th>Contact Phone</th>
+                            <th>Location (Pin Code)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if today_requests|length > 0 %}
+                            {% for request in today_requests %}
+                            <tr>
+                                <td>{{ request.id }}</td>
+                                <td>{{ request.customer_name }}</td>
+                                <td>{{ request.phone}}</td>
+                                <td>{{ request.location }}</td>
+                                <td>
+                                        <button class="action-button accept-btn" onclick="acceptRequest('{{ request.id }}')">Accept</button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="no-requests">No new service requests today.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+             <section class="dashboard-section">
+            <h2 class="section-title">Accepted Services</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer Name</th>
+                            <th>Contact Phone</th>
+                            <th>Location (Pin Code)</th>
+                            <th>Date of request</th>
+                            <th>Action</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if accepted_requests|length > 0 %}
+                            {% for request in accepted_requests %}
+                            <tr>
+                                <td>{{ request.id }}</td>
+                                <td>{{ request.customer_name }}</td>
+                                <td>{{ request.phone}}</td>
+                                <td>{{ request.location }}</td>
+                                <td>{{request.date_of_request}}</td>
+                                <td>
+                                        <span class="status-accepted">Accepted</span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="no-requests">No service accepted.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2 class="section-title">Future Services</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer Name</th>
+                            <th>Contact Phone</th>
+                            <th>Location (Pin Code)</th>
+                            <th>Requested Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if future_requests|length > 0 %}
+                            {% for request in future_requests %}
+                            <tr>
+                                <td>{{ request.id }}</td>
+                                <td>{{ request.customer_name }}</td>
+                                <td>{{ request.phone }}</td>
+                                <td>{{ request.location }}</td>
+                                <td>{{ request.date_of_request }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="5" class="no-requests">No upcoming services scheduled.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2 class="section-title">Closed Services</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer Name</th>
+                            <th>Contact Phone</th>
+                            <th>Location (Pin Code)</th>
+                            <th>Date</th>
+                            <th>Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if closed_requests|length > 0 %}
+                            {% for request in closed_requests %}
+                            <tr>
+                                <td>{{ request.id }}</td>
+                                <td>{{ request.customer_name }}</td>
+                                <td>{{ request.phone }}</td>
+                                <td>{{ request.location }}</td>
+                                <td>{{ request.date_of_completion }}</td>
+                                <td>{{ request.rating }}</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="no-requests">No closed services to display.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+
+    <script type="text/javascript">
+    function acceptRequest(id){
+      fetch(`accept_request/${id}`,{
+        method:'POST'
+      }).then(response =>{
+        if(response.redirected){
+          window.location.href=response.url;
+        }
+
+      })
+      .catch(error=>{
+        console.error('error during fetching')
+      }
+      )
+    }
+  </script>
+
+</body>
+</html>

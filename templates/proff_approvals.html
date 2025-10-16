@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="/css/prof_approvals.css">
+    <title>Admin Dashboard</title>
+    
+</head>
+<body>
+      <!-- Back to Dashboard Link -->
+        <a href="{{url_for('admin_dashboard')}}" class="back-link">&larr; Back to Dashboard</a>
+    <div class="container">
+        
+
+        <h2>Pending Professional Approvals</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Service</th>
+                    <th>Experience</th>
+                    <th>Document</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+               {% for prof in professionals %}
+                <tr>
+                    <td>{{prof.name}}</td>
+                    <td>{{ prof.email}}</td>
+                    <td>{{prof.service_type }}</td>
+                    <td>{{prof.experience}} years</td>
+                    <td><a href="#" class="link">View Document</a></td>
+                    <td>
+                        <button class="btn btn-approve" onclick="approve_prof('{{prof.id}}')">Approve</button>
+                        <button class="btn btn-block"
+                        onclick="block_prof('{{prof.id}}')">Decline</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+      </div>
+
+      <script type="text/javascript">
+    function approve_prof(id){
+    const url = `/accounts/approve_prof/${id}`;
+    fetch(url, {
+    method: 'POST'
+    })
+    .then(response => {
+    // Check if the response was a redirect
+    if (response.redirected) {
+        // If it was, manually navigate the browser to the new URL
+        window.location.href = response.url;
+    } else {
+        // If not, you can handle the response as you normally would
+        return response.json(); // or .text(), or .blob()
+    }
+})
+.then(data => {
+    // Process the data (only runs if there was no redirect)
+    if (data) {
+        console.log(data);
+    }
+})
+.catch(error => {
+    console.error('Error:', error);
+});
+    }
+    function block_prof(id){
+         const url = `/accounts/block_prof/${id}`;
+    fetch(url, {
+    method: 'POST'
+    })
+    .then(response => {
+    // Check if the response was a redirect
+    if (response.redirected) {
+        // If it was, manually navigate the browser to the new URL
+        window.location.href = response.url;
+    } else {
+        // If not, you can handle the response as you normally would
+        return response.json(); // or .text(), or .blob()
+    }
+})
+.then(data => {
+    // Process the data (only runs if there was no redirect)
+    if (data) {
+        console.log(data);
+    }
+})
+.catch(error => {
+    console.error('Error:', error);
+});
+      
+    }
+  </script>
+</body>
+</html>

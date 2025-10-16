@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/service_search.css">
+</head>
+<body class="container">
+    
+    <nav>
+            <a href="{{ url_for('customer_dashboard') }}">Home</a>
+            <a href="{{url_for('search_services')}}">Search</a>
+            <a href="#">Summary</a>
+            <a href="{{ url_for('logout')}}">Logout</a>
+        </nav>
+
+    <header class="header">
+        <h1 class="header-title">Find Your Service</h1>
+        <p class="header-subtitle">Search for professionals by name, location, or pincode.</p>
+    </header>
+
+    <!-- Search Form Section -->
+    <div class="search-form-container">
+        <form action="{{url_for('search_services')}}" method="GET" class="search-form">
+            <div class="search-form-input-wrapper">
+                <label for="search_type">Search Type</label>
+                <select name="search_type" id="search_type">
+                    <option value="name">Service Name</option>
+                    <option value="location">Location</option>
+                    <option value="pin_code">Pin Code</option>
+                </select>
+            </div>
+            <div class="search-form-input-wrapper">
+                <label for="search_term">Search Term</label>
+                <input type="text" name="search_term" id="search_term" required>
+            </div>
+            <button type="submit">
+                Search
+            </button>
+        </form>
+    </div>
+
+    <!-- Search Results Section -->
+    <main class="results-container">
+        <h2 class="results-title">Search Results</h2>
+        
+        <div class="service-grid">
+            {% for service in services %}
+            <section class="service-card">
+                <div class="card-header">
+                    <h3 class="card-title">{{service.name}}</h3>
+                </div>
+
+                <p class="card-description">{{service.description}}</p>
+                
+                <div class="price-details">
+                    <span class="price-label">Base Price:</span>
+                    <span class="price-value">₹{{service.base_price}}</span>
+                </div>
+
+                <!-- Booking Form for This Service -->
+                <form action="{{ url_for('create_request', service_id=service.id) }}" method="POST" class="booking-form">
+                    <input type="hidden" name="service_id" value="{{ service.id }}">
+                    <div class="form-group">
+                        <label for="date_of_request_{{service.id}}">Date of Service</label>
+                        <input type="date" name="date_of_request" id="date_of_request_" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location_{{service.id}}">Location</label>
+                        <input type="text" name="location" id="location_{{service.id}}" required>
+                    </div>
+
+                    <button type="submit" class="book-button">
+                        Book This Service
+                    </button>
+                </form>
+            </section>
+           {% endfor %}
+            <!-- Sample Service Card 2 -->
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer List</title>
+    <link rel="stylesheet" href="/css/view_accounts.css">
+</head>
+<body>
+
+    <!-- Main container for the customer list -->
+    <div class="list-container">
+        <!-- Back to Dashboard Link -->
+        <a href="{{url_for('admin_dashboard')}}" class="back-link">&larr; Back to Dashboard</a>
+
+        <!-- Page Header -->
+        <div class="list-header">
+            <h1 class="list-title">All Professionals</h1>
+            <p class="list-subtitle">A list of all Professionals with their basic details</p>
+        </div>
+
+        <!-- Customer Table -->
+        <div class="customer-table-wrapper">
+            <table class="customer-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Service Type</th>
+                        <th>Actions</th>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Example of how a list of customers would be displayed -->
+                    {% for prof in professionals %}
+                    <tr>
+                        <td data-label="ID">{{ prof.id }}</td>
+                        <td data-label="Name">{{ prof.name }}</td>
+                        <td data-label="Email">{{ prof.email }}</td>
+                        <td data-label="Phone">{{ prof.phone_no }}</td>
+                        <td data-label="rating">{{ prof.service_type }}</td>
+                        <td data-label="Actions">
+                            <a href="#">View Details</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

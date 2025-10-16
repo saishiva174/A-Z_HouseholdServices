@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="/css/professional_register.css">
+    <title>Service Professional Registration</title>
+    <style>
+       
+    </style>
+</head>
+<body>
+
+    <div class="container main-content">
+        <h1>Service Professional Registration</h1>
+        <p>Join our platform to offer your services to customers.</p>
+        
+        <form action="{{url_for('register',priority=2)}}"method="post" enctype="multipart/form-data">
+             <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+                <label for="name">User Name</label>
+                <input type="text" id="username" name="username" placeholder="User Name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create a password" required>
+            </div>
+             <div class="form-group">
+                Phone :
+                <input type="tel" name="phone" maxlength="10">
+            </div>
+            <div class="form-group">
+                <label for="service_type">Service Type</label>
+                <select id="service_type" name="service_type" required>
+                    <option value="" disabled selected>Select a service</option>
+                    <option value="Plumbing">Plumbing</option>
+                    <option value="AC Servicing">AC Servicing</option>
+                    <option value="Electrician">Electrician</option>
+                    <option value="Cleaning">Cleaning</option>
+                    <option value="Gardening">Gardening</option>
+                    <option value="Pest Control">Pest Control</option>
+                    <option value="Laundry">Laundry</option>
+                </select>
+            </div>
+             <div class="form-group">
+                Address:
+                <br>
+                <textarea placeholder="Enter your address"    name="address" cols="25" rows="5"></textarea>
+            </div>
+            <div class="form-group">
+                Pin Code:
+                <input type="number" name="PIN" maxlength="6">
+            </div>
+            <div class="form-group">
+                <label for="experience_years">Years of Experience</label>
+                <input type="number" id="experience_years" name="experience_years" min="0" placeholder="Enter years of experience" required>
+            </div>
+            <div class="form-group">
+                <label for="experience">Experience/Description</label>
+                <textarea id="about" name="about" rows="4" placeholder="Describe your experience and qualifications" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="document">Upload Verification Document</label>
+                <input type="file" id="document" name="document" accept=".pdf,.doc,.docx" required>
+            </div>
+            
+            <button type="submit">Register</button>
+        </form>
+
+        <a href="{{ url_for('login',priority=2) }}" class="link">Already have an account? Log in here.</a>
+    </div>
+
+</body>
+</html>
